@@ -1,0 +1,69 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Radius/Moments.lean  SHA-256 318ab9f8e0d68e8ef98caf1a3cbc189370e0505f9255c27785dc18a6073147af
+Radius/Laws.lean  SHA-256 8732e0c62922936ac5407b27b9bc387ff991bc7d88ba8cb69a685590236e78d3
+Radius/Scale.lean  SHA-256 95048307ddbeaac247ea0a7dcc6bdeb728c2390f6851baba7f5debea8828f023
+Radius/Averages.lean  SHA-256 df6b7b5eda06731eb9baabd3e6c16873f3f301dc02d2792a26c95f32d00848f4
+Radius/Witness.lean  SHA-256 997dc8f4ab43765d68b6d9e9749f482680a014d93be8125151e89c43f499af6f
+Radius.lean  SHA-256 78ea8fbf456b48eaf1b4f5cbd59bc10d126a7377ccf09a7bc70427cde0166dcc
+
+Radius.M_nonneg  [Classical.choice, Quot.sound, propext]
+Radius.M_sq  [Classical.choice, Quot.sound, propext]
+Radius.M_mul  [Classical.choice, Quot.sound, propext]
+Radius.M_div  [Classical.choice, Quot.sound, propext]
+Radius.M_mono  [Classical.choice, Quot.sound, propext]
+Radius.M_add_one  [Classical.choice, Quot.sound, propext]
+Radius.M_powers  [Classical.choice, Quot.sound, propext]
+Radius.M_deviation  [Classical.choice, Quot.sound, propext]
+Radius.sixth_lower  [Classical.choice, Quot.sound, propext]
+Radius.avg_mono  [Classical.choice, Quot.sound, propext]
+Radius.avg_const  [Classical.choice, Quot.sound, propext]
+Radius.avg_add  [Classical.choice, Quot.sound, propext]
+Radius.avg_scale  [Classical.choice, Quot.sound, propext]
+Radius.avg_div  [Classical.choice, Quot.sound, propext]
+Radius.avg_nonneg  [Classical.choice, Quot.sound, propext]
+Radius.tensor_nonneg  [Classical.choice, Quot.sound, propext]
+Radius.total_tensor  [Classical.choice, Quot.sound, propext]
+Radius.tensor_law  [Classical.choice, Quot.sound, propext]
+Radius.avg_tensor  [Classical.choice, Quot.sound, propext]
+Radius.M_tensor  [Classical.choice, Quot.sound, propext]
+Radius.kernel_law  [Classical.choice, Quot.sound, propext]
+Radius.kernel_tensor  [Classical.choice, Quot.sound, propext]
+Radius.fair_law  [Classical.choice, Quot.sound, propext]
+Radius.flags_law  [Classical.choice, Quot.sound, propext]
+Radius.cond_law  [Classical.choice, Quot.sound, propext]
+Radius.bit_nn  [Classical.choice, Quot.sound, propext]
+Radius.revealed_nn  [Classical.choice, Quot.sound, propext]
+Radius.mean_bit  [Classical.choice, Quot.sound, propext]
+Radius.mean_revealed  [Classical.choice, Quot.sound, propext]
+Radius.moment_bit  [Classical.choice, Quot.sound, propext]
+Radius.moment_revealed  [Classical.choice, Quot.sound, propext]
+Radius.erase_shift  [Classical.choice, Quot.sound, propext]
+Radius.mean_tensor_M  [Classical.choice, Quot.sound, propext]
+Radius.mean_tensor_six  [Classical.choice, Quot.sound, propext]
+Radius.step_pos  [Classical.choice, Quot.sound, propext]
+Radius.step_le  [Classical.choice, Quot.sound, propext]
+Radius.amp_nn  [Classical.choice, Quot.sound, propext]
+Radius.amp_eq  [Classical.choice, Quot.sound, propext]
+Radius.mean_le  [Classical.choice, Quot.sound, propext]
+Radius.gain_pos  [Classical.choice, Quot.sound, propext]
+Radius.gain_125  [Classical.choice, Quot.sound, propext]
+Radius.gain_block  [Classical.choice, Quot.sound, propext]
+Radius.tail_gain  [Classical.choice, Quot.sound, propext]
+Radius.scale_six  [Classical.choice, Quot.sound, propext]
+Radius.dominance  [Classical.choice, Quot.sound, propext]
+Radius.perturb_positive  [Classical.choice, Quot.sound, propext]
+Radius.perturb_mean  [Classical.choice, Quot.sound, propext]
+Radius.perturb_distance  [Classical.choice, Quot.sound, propext]
+Radius.perturb_input  [Classical.choice, Quot.sound, propext]
+Radius.perturb_output  [Classical.choice, Quot.sound, propext]
+Radius.fourth_cost  [Classical.choice, Quot.sound, propext]
+Radius.M_four  [Classical.choice, Quot.sound, propext]
+Radius.witness_failure  [Classical.choice, Quot.sound, propext]
+Radius.witness_family  [Classical.choice, Quot.sound, propext]
+Radius.arbitrarily_small_failure  [Classical.choice, Quot.sound, propext]
+
+5 proof modules, one aggregate import, 55 theorems.
+Exit status 0.

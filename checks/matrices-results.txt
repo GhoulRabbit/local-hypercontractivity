@@ -1,0 +1,5 @@
+72 noncommuting inputs at the correlation boundary.
+72 selected high eigenvalues in separate row tests.
+576 retained-set remainder identities.
+80 additional subquadratic positive increments.
+Floating-point diagnostics completed. These tests do not prove asymptotic claims.

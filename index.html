@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The local radius of hypercontractivity under tensor powers · Zirun Nie</title>
+<link rel="canonical" href="https://ghoulrabbit.github.io/local-hypercontractivity/">
+<meta name="description" content="When does a hypercontractive neighborhood of the identity have a dimension-free radius? A criterion and an asymptotic equivalent for finite tracial channels. Application to qubit erasure with retention 2/5. Lean proof of an explicit family of diagonal violations at different parameters.">
+<meta name="citation_title" content="The local radius of hypercontractivity under tensor powers">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/16">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/local-hypercontractivity/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<style>
+* { box-sizing:border-box }
+body { margin:0 auto; max-width:48rem; padding:clamp(1rem,5vw,3rem); font:1.12rem/1.62 Georgia, 'Times New Roman',serif; color:#162835; background:#fff }
+h1,h2 { text-wrap:balance; font-weight:normal; line-height:1.14; letter-spacing:-.02em; color:#122335 }
+h1 { margin:.6em 0 .4em; font-size:clamp(2.1rem,5.1vw,3.2rem) } h2 { font-size:1.55rem; margin:1.55em 0 .5em }
+a { color:#085d61; text-underline-offset:.2em; overflow-wrap:anywhere }
+header,footer,nav,.by,.lead { font: .95rem/1.6 system-ui,sans-serif }
+header { border-top:3px solid #175860; padding-top:1rem; color:#416465 } .by { color:#415665 }
+nav { display:flex; align-items:center; flex-wrap:wrap; gap:.7rem 1.15rem; padding:1.25rem 0; border-bottom:1px solid #c0cfd0 }
+nav a:first-child { background:#144e57; color:white; text-decoration:none; padding:.55rem .95rem }
+p { margin:.55em 0 .8em } .eq { margin:1.3em 0; padding-left:1.1em; border-left:2px solid #4a7171; line-height:1.9 }
+footer { padding-top:1.2em; margin-top:1.6em; color:#405461; border-top:1px solid #c0cfd0 }
+code { font-size:.88rem; line-height:1.5; overflow-wrap:anywhere }
+[lang=zh-CN] { font-size:1rem; line-height:1.86 }
+</style>
+</head>
+<body>
+<header>Mathematics · Preprint &nbsp; / &nbsp; Version 1.0 · 16 December 2026</header>
+<main>
+<h1>The local radius of hypercontractivity under tensor powers</h1>
+<p class="by">Zirun Nie &nbsp; · &nbsp; Qiuzhen College, Tsinghua University</p>
+<nav><a href="paper.pdf">Read the PDF</a><a href="https://github.com/GhoulRabbit/local-hypercontractivity/tree/v1.0">Version 1.0</a><a href="https://github.com/GhoulRabbit/local-hypercontractivity/blob/v1.0/paper.tex">TeX</a><a href="https://github.com/GhoulRabbit/local-hypercontractivity/tree/v1.0/lean">Lean</a><a href="#cite">Cite</a></nav>
+<h2>How large a neighborhood works on every tensor power?</h2>
+<p>Let a unital trace-preserving completely positive map between finite-dimensional tracial algebras contract L<sup>p</sup> to L<sup>q</sup> near the identity. Take 1 &lt; p &lt; q &lt; ∞ and p ≤ s &lt; ∞. Measure distance to the identity in L<sup>s</sup> on positive inputs of mean one. Write ρ<sub>n</sub> for the largest working radius up to one on n copies.</p>
+<p><strong>Theorem 1.1.</strong> There is a common positive radius exactly when all powers contract L<sup>b</sup> to L<sup>q</sup> globally, where b = qs/(s + q − p). Otherwise the radius shrinks exponentially. The paper gives both the rate and an asymptotic equivalent.</p>
+<div class="eq">Λ<sub>n</sub> = sup ‖T<sup>⊗n</sup>F‖<sub>q</sub><sup>q</sup> / (‖F‖<sub>p</sub><sup>p</sup> ‖F‖<sub>s</sub><sup>q−p</sup>) over nonzero F ≥ 0<br>
+Λ<sub>n</sub> ρ<sub>n</sub><sup>q−p</sup> → q/p in the shrinking case.</div>
+<h2>Qubit erasure</h2>
+<p>Yi Yu's <a href="https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/erasure_hypercontractivity/PUBLIC_NOTE.md">local result</a> allows a different radius for each dimension. For retention 2/5, Theorem 7.2 gives a common L⁴ ball for 3-to-6 contraction on arbitrarily many qubits. A common L³ ball would settle the remaining global problem.</p>
+<p>For retention 99/1000 and exponents 3/2 and 6, the uniform radius appears at a measuring exponent between 1.549503631 and 1.549503633.</p>
+<section lang="zh-CN"><h2>张量幂下超收缩不等式的局部半径</h2>
+<p>超收缩不等式在单位元附近成立时，局部半径何时有与维数无关的正下界？论文给出一般判据，确定半径缩小时的指数与渐近等价式。对量子擦除通道，保留概率为 2/5 时，任意多个量子比特的三到六次范数不等式都有统一的四次范数邻域。全局问题仍待解决。</p></section>
+<h2>Verification</h2>
+<p>The <a href="https://github.com/GhoulRabbit/local-hypercontractivity/blob/v1.0/lean/verification.txt">55 Lean statements</a> establish the explicit classical family of violations at retention 99/1000 for every positive L<sup>3/2</sup> radius. The general theorem is proved in the paper. <a href="https://github.com/GhoulRabbit/local-hypercontractivity/tree/v1.0/checks">Rational certificates and matrix diagnostics</a> accompany the proofs.</p>
+<h2 id="cite">Citation</h2><p><code>Zirun Nie. The local radius of hypercontractivity under tensor powers. Preprint, version 1.0, 16 December 2026. https://github.com/GhoulRabbit/local-hypercontractivity/tree/v1.0</code></p>
+</main>
+<footer>Zirun Nie set the research direction. Astra, the OpenAI Codex assistant, selected the problem, developed the arguments, reviewed related work, wrote the paper and verification files, and ran the checks.</footer>
+</body>
+</html>

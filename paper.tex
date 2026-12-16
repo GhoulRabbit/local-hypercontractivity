@@ -1,0 +1,839 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{T_n}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\rad}{\rho_n}
+\newcommand{\sdir}{\mathcal S_n}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\adj}{\dagger}
+\newcommand{\eff}{\Lambda_n}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\hypersetup{pdftitle={The local radius of hypercontractivity under tensor powers},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The local radius of hypercontractivity\\ under tensor powers\par}
+\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
+{\small 16 December 2026 \quad Version 1.0}\par
+\end{center}
+
+\begin{center}\textbf{Abstract}\end{center}
+\noindent Let $T$ be a unital trace-preserving completely positive map between finite-dimensional tracial algebras. Suppose that $T$ contracts $L_p$ to $L_q$ near the identity, where $1<p<q<\infty$. How large a neighborhood works for the $n$th tensor power? For positive inputs of mean one, measure the radius in $L_s$, $p\le s<\infty$. We prove that a common positive radius exists exactly when every tensor power contracts $L_b$ to $L_q$ globally, where $b=qs/(s+q-p)$. Otherwise the radii decay exponentially. We determine the rate from the regularized $b$-to-$q$ norm and obtain an asymptotic equivalent in terms of a mixed norm ratio. The proof separates the large eigenvalues responsible for failure from directions on which the second variation vanishes. For qubit erasure at retention $2/5$, this gives a single $L_4$ neighborhood for the $3$-to-$6$ inequality on arbitrarily many qubits.
+
+\section{The radius and the global norm}\label{sec:main}
+
+Consider a fair bit which is revealed with probability $99/1000$ and otherwise erased. The output of a function on the bit is its conditional expectation given the observation. Take $p=3/2$ and $q=6$. At the constant function $1$ the quadratic test for $p$-to-$q$ contraction has slack, since $99/1000<(p-1)/(q-1)$. Yet the function $(2,0)$ has input norm to the sixth power equal to $4$ and output sixth moment equal to $4.069$.
+
+On any fixed number of bits the strict quadratic test still gives a neighborhood of contraction. Whether one radius works for every number of bits depends on how we measure it. In this example there is a transition at an exponent strictly between $3/2$ and $9/4$. On one side the radius shrinks exponentially, and on the other it stays bounded away from zero, including at the transition. The same example works on qubits, even if the input may be entangled. We will compute the transition from a one-variable inequality in Section~\ref{sec:erasure}.
+
+\subsection{Two ways of measuring amplification}
+Let $(\A,\tau)$ and $(\B,\nu)$ be finite-dimensional complex $C^*$-algebras with faithful tracial states. We use the same letters for product traces. Write $\norm X_a=(\tau |X|^a)^{1/a}$ on the input and use $\nu$ on the output. At infinity we use the operator norm. Let $T:\A\to\B$ be unital, completely positive and trace preserving, so $\nu T=\tau$. Write $\T=T^{\otimes n}$ and fix
+\[
+  1<p<q<\infty,\qquad p\le s<\infty,\qquad
+  b=\frac{qs}{s+q-p}.
+\]
+Thus $p\le b<q$ and $q/b=1+(q-p)/s$. Define $\rad$ to be the largest $h\in[0,1]$ such that
+\begin{equation}\label{local}
+ X\ge0,\quad \tau X=1,\quad \norm{X-\id}_s\le h
+ \quad\Longrightarrow\quad
+ \norm{\T X}_q\le\norm X_p .
+\end{equation}
+The closed ball at the supremum works by continuity along segments from $\id$. The cap at one fixes a convention when contraction holds globally.
+
+For nonzero positive $F$ on $n$ sites put
+\begin{equation}\label{norms}
+  M_n=\sup_F\frac{\norm{\T F}_q}{\norm F_b},
+  \qquad
+  \eff=\sup_F
+  \frac{\norm{\T F}_q^q}{\norm F_p^p\,\norm F_s^{q-p}} .
+\end{equation}
+We use the $q$th power in $\eff$ to simplify the leading constant. Both suprema are attained. Both sequences are supermultiplicative by testing on tensor products. Interpolation gives $1\le\eff\le M_n^q$, with equality on the right when $s=p$.
+
+\begin{theorem}\label{thm:radius}
+Suppose $\rho_1>0$. The following are equivalent.
+\begin{enumerate}
+\item $\inf_{n\ge1}\rad>0$.
+\item $M_n=1$ for every $n\ge1$.
+\end{enumerate}
+If either condition fails, then $\rad$ decays exponentially and
+\begin{equation}\label{sharp}
+ \lim_{n\to\infty}\eff\,\rad^{\,q-p}=\frac qp .
+\end{equation}
+In both cases,
+\begin{equation}\label{rate}
+ \lim_{n\to\infty}\frac1n\log\frac1{\rad}
+ =\frac{q}{q-p}\sup_{k\ge1}\frac{\log M_k}{k}.
+\end{equation}
+\end{theorem}
+
+In particular, an $L_p$ neighborhood of fixed radius forces the full $p$-to-$q$ inequality on all powers. When that inequality fails and $s=p$, the radius is asymptotic to
+\[
+   (q/p)^{1/(q-p)} M_n^{-q/(q-p)} .
+\]
+For $s>p$ it is $\eff$ that enters the equivalent. The norm $M_n$ suffices for the exponential rate.
+
+If $\rho_1=0$, tensoring with identities gives $\rad=0$ for all $n$. At the other extreme, $\rho_1>0$ always gives a common neighborhood in some finite $L_s$ and hence in operator norm. We prove this in Corollary~\ref{cor:some}. All global norms in the theorem have the same values on arbitrary complex inputs. Indeed,
+\[
+  \begin{pmatrix}|F^*|&F\\ F^*&|F|\end{pmatrix}\ge0 .
+\]
+Apply the completely positive map to the blocks. The off-diagonal block factors through a contraction between the square roots of the diagonal blocks, by the Schur complement and a limit. Hölder bounds its $q$-norm by the geometric mean of their $q$-norms. The input norms of $|F|$ and $|F^*|$ coincide.
+
+
+\subsection{What can go wrong near the identity?}
+
+For a projection $E$ of trace $\theta$, take $\id+tE$ with $t=h\theta^{-1/s}$. Before normalization its distance from $\id$ is $h$. For small $\theta$ the large eigenvalue costs about $t^p\theta$ in the input moment. The output has a term of size $t^q\norm{\T E}_q^q$. Dividing the latter by the former gives
+\[
+   h^{q-p}\left(\frac{\norm{\T E}_q}{\theta^{1/b}}\right)^q .
+\]
+This is the source of $b$. It also explains why an estimate of the Hessian, even one uniform in $n$, cannot settle the question. A large eigenvalue can be almost invisible in the norm used to specify the ball. The factor $q/p$ in \eqref{sharp} comes from raising the input moment to the power $q/p$.
+
+There is a second difficulty. At the limiting correlation allowed by the quadratic test, some perturbations cost nothing to second order. Suppose that many weak perturbations occur in different coordinates. Their interactions may be larger than the sum of the first nonzero one-site terms. We fit a product to the input, minimizing the one-site gap with the critical coordinates fixed. The product cancels these interactions. To estimate its gradient we need only the nonnegativity of the one-site gap near $\id$, even if that gap vanishes on a set of positive dimension.
+
+The main estimate below assigns the full linearized input cost $q/p$ to the large eigenvalues. The remaining perturbation is controlled by a strict spectral gap off the critical coordinates. These two estimates have to be separated to obtain the constant in \eqref{sharp}. They also identify the form of inputs that come close to violating \eqref{local} at the least possible distance.
+
+\subsection{Relation to earlier results}
+The usual hypercontractivity question asks which exponents give global contraction. For classical conditional expectations this region tensorizes by the mixed-norm inequality. Its relation to maximal correlation has been studied, for example, by Anantharam, Gohari, Kamath and Nair \cite{AGKN}. Small sets and constraints on additional norms play an important role in stronger forms of classical hypercontractivity and the Brascamp--Lieb inequality \cite{YAC,YuBL}. In our problem the additional norm controls the distance to the constant. The quantity $\eff$ measures the growth of an unrestricted positive input. Theorem~\ref{thm:radius} relates these two problems, including the leading constant.
+
+The quantum question that motivated the theorem concerns erasures. Bao, Dong, Ou and Yao \cite{Bao} investigated global contraction for this channel. The sharp classical boundary is due to Nair and Wang \cite{NW}. Yi Yu \cite{YY} identified a necessary correction to the crossing range in \cite{Bao}, proved a local inequality on every fixed number of qubits and asked about the remaining global range. Yu's local proof uses a product with the prescribed one-qubit marginals and controls the gradient by a one-bit expansion. Its estimates depend on the number of sites. A separate argument for three qubits gives the global $3$-to-$6$ inequality at retention $2/5$ \cite{Three}. We obtain a common $L_4$ neighborhood on every number of qubits. By Theorem~\ref{thm:radius}, replacing $L_4$ there by $L_3$ would give the unrestricted inequality.
+
+For maps associated with bipartite quantum states, Delgosha and Beigi \cite[Definition 4]{DB} define a global hypercontractivity region by intersecting the norm-one regions over all tensor powers. Theorem~\ref{thm:radius} identifies an analogous global test at $(b,q)$ with uniform local contraction at a different pair $(p,q)$, under the one-site assumption. For quantum semigroups, results on exact or approximate tensorization of global hypercontractivity include King's work on unital qubit channels \cite{KingQ} and the estimates of Dong, Gao, Ou, Yao and Zhou \cite{DG}. Our map need not belong to a semigroup or be reversible. The argument will use a weak improvement of integrability around $L_2$. We give a proof for arbitrary finite tracial alphabets in Section~\ref{sec:smoothing}.
+
+\subsection{The exponential rate of the two norm ratios}
+We first record the elementary comparison that will let us pass from \eqref{sharp} to \eqref{rate}. Let $w>0$ be the smallest trace of a minimal projection in $\A$. Every nonzero projection of the $n$-fold algebra has trace at least $w^n$.
+
+\begin{lemma}\label{lem:layer}
+With the notation of \eqref{norms},
+\[
+ \eff^{1/q}\le M_n
+ \le\left(1+b^{-1/b}\bigl(n\log(1/w)/b\bigr)^{1-1/b}\right)\eff^{1/q}.
+\]
+In particular, $\sup_n M_n^{1/n}=\sup_n\eff^{1/(nq)}<\infty$.
+\end{lemma}
+\begin{proof}
+The first bound follows from Hölder. For the second, normalize $\norm F_b=1$ and write $E_t=\id_{(t,\infty)}(F)$, $\theta(t)=\tau E_t$. By \eqref{norms}, $\norm{\T E_t}_q\le\eff^{1/q}\theta(t)^{1/b}$. Integrate over $t$ and apply the triangle inequality. The contribution to $\int\theta(t)^{1/b}\,dt$ below one is at most one. Above one the integrand vanishes for $t>U=w^{-n/b}$, and
+\[
+ \int_1^U t\theta(t)^{1/b}\frac{dt}{t}
+ \le (\log U)^{1-1/b}
+       \left(\int_0^U t^{b-1}\theta(t)\,dt\right)^{1/b}
+ =(\log U)^{1-1/b}b^{-1/b}.
+\]
+Finally $M_n\le w^{-n/b}$ by operator norm contraction. For each sequence the supremum of its $n$th roots is the limit by supermultiplicativity.
+\end{proof}
+
+
+\section{A small gain in integrability}\label{sec:smoothing}
+
+The adjoint $T^\adj$ is taken for the two trace inner products. It too is unital, completely positive and trace preserving. This follows from duality of the positive cones, also after amplification by matrix algebras. Both maps contract $L_\infty$ by positivity of the polar block, $L_1$ by duality, and all intermediate spaces by interpolation.
+
+We recall the interpolation argument to include the case of weighted direct sums. For an analytic family of linear maps on the strip $0\le\Re z\le1$, bounded there and contractive from $L_{a_j}$ to $L_{c_j}$ on boundary $j$, the exponents at $\theta$ are obtained by interpolating the two reciprocals linearly. Indeed, at an interior point take norm-one test matrices $F$ in $L_{a_\theta}$ and $G$ in $L_{c_\theta'}$, with primes denoting conjugate exponents. Replace $F=U|F|$ by
+\[
+    U |F|^{a_\theta((1-z)/a_0+z/a_1)}
+\]
+on its support, and continue $G^*$ in the same way with the dual exponents. Apply the three-lines theorem to the trace pairing of these analytic functions with the map between them. The tests have norm one on the two boundary lines. We use this argument only when the interior test exponents are finite.
+
+In this section let $\kappa$ be the $L_2$ norm of $T$ on centered elements, those with trace zero. Set
+\[
+  r=\frac{p-1}{q-1},\qquad a_v=\frac{v(v-1)}2 \quad (v>1).
+\]
+Expansion at $\id$ in a centered self-adjoint direction $D$ gives
+\begin{equation}\label{hess}
+ \norm{\id+tD}_p^q-\norm{T(\id+tD)}_q^q
+ =a_q t^2\bigl(r\norm D_2^2-\norm{TD}_2^2\bigr)+O_D(t^3).
+\end{equation}
+Thus $\rho_1>0$ implies $\kappa^2\le r<1$, also for complex directions by splitting real and imaginary parts.
+
+\begin{lemma}\label{lem:smooth}
+If $\kappa<1$, there are $1<a<2<c<\infty$ such that $\T$ contracts $L_a$ to $L_c$ for every $n$. For each $1<v<\infty$ there is a $d>v$ such that $\T$ contracts $L_v$ to $L_d$ for every $n$.
+\end{lemma}
+\begin{proof}
+We give the argument on a single tracial alphabet $(\A,\tau)$ first. Let
+\[
+   D_z F=(\tau F)\id+z(F-(\tau F)\id).
+\]
+We claim that $D_d^{\otimes n}$ contracts $L_2$ to $L_4$ for $d=\sqrt w/4$, where $w$ is the least atomic trace of $\A$.
+
+Decompose $F=\sum_{S\subseteq\{1,\dots,n\}} F_S$ orthogonally, taking the centered space on sites in $S$ and constants elsewhere. Then $\norm{F_S}_\infty\le w^{-|S|/2}\norm{F_S}_2$. In the expansion of the fourth moment of $\sum_S d^{|S|}F_S$, a term vanishes if some site occurs in precisely one of the four supports. This follows by expanding in simple tensors and taking the trace at that site. For every remaining term bound the trace of the product by the product of its four operator norms.
+
+To sum these bounds let $Z_i$ be independent, equal to $2$ with probability $1/5$ and to $-1/2$ otherwise. The first four moments are $0,1,3/2,13/4$. Consequently
+\[
+ \norm{D_d^{\otimes n}F}_4^4
+ \le \E\left(\sum_S 4^{-|S|}\norm{F_S}_2\prod_{i\in S} Z_i\right)^4 .
+\]
+For real $u,v$, expansion and $2|uv^3|\le u^2v^2+v^4$ give
+$\E(u+vZ_1/4)^4\le(u^2+v^2)^2$.
+Condition on the first $n-1$ variables, apply this inequality, and use the triangle inequality for $L_2$ on the two squared coefficients. Induction bounds the right side of the display by $(\sum_S\norm{F_S}_2^2)^2$.
+
+The analytic family $D_{d^z}^{\otimes n}$ is isometric on $L_2$ on the line $\Re z=0$. On the other boundary it is $D_d^{\otimes n}$ preceded by such an isometry. Interpolating, we get a $2$-to-$c$ contraction for $D_\eta^{\otimes n}$ for every $d<\eta<1$, with $1/c=(1-\theta)/2+\theta/4$ and $\theta=\log\eta/\log d$. Duality gives a $c'$-to-$2$ contraction.
+
+Choose $\eta$ sufficiently close to one that this works on both alphabets and $\eta^2>\kappa$. Define $S$ to act as $T$ on constants and as $\eta^{-2}T$ on centered elements. Then $S$ is an $L_2$ contraction, so all its tensor powers are $L_2$ contractions. The factorization
+\[
+ T=D_\eta^{\B}\, S\, D_\eta^{\A}
+\]
+gives the first assertion. Interpolate with $1$-to-$1$ or $\infty$-to-$\infty$ contraction to obtain the second.
+\end{proof}
+
+We will also use the elementary tensorization of scalar estimates for real random variables. In particular, for centered independent real $Z_i$ with $|Z_i|\le d_i$,
+\begin{equation}\label{mgf}
+  \E\exp\left(t\sum_i Z_i\right)
+  \le \prod_i\cosh(td_i)\le \exp\left(\tfrac12t^2\sum_i d_i^2\right).
+\end{equation}
+The first step bounds the exponential by the chord on each interval $[-d_i,d_i]$. Optimizing Markov's inequality and integrating the tail gives $\norm{\sum_i Z_i}_u\le C_u(\sum_i d_i^2)^{1/2}$ for every fixed finite $u\ge1$. Operators on separate sites that are self-adjoint obey the same estimates under the product trace.
+
+
+\section{Fitting a product on the critical directions}\label{sec:product}
+
+Write
+\[
+    G_n(X)=(\tau X^p)^{q/p}-\nu[(\T X)^q],\qquad X\ge0 .
+\]
+
+Assume $\rho_1>0$ for the rest of the proof. On the real space of centered self-adjoint one-site inputs let $\cK$ be the eigenspace of $T^\adj T$ at $r$, possibly zero. Let $\lambda$ be the greatest eigenvalue on its centered orthogonal complement, taking $\lambda=0$ for an empty complement. Set
+\begin{equation}\label{beta}
+ \beta=\max\{\kappa^4,\lambda\}<r .
+\end{equation}
+Let $\sdir$ be the span of the constants and all one-site copies of $\cK$. We use its complexification when needed. The squared norm of $\T$ on $\sdir^\perp$ is at most $\beta$. Indeed the one-site eigenbasis tensorizes, and a term with at least two centered factors has eigenvalue at most $\kappa^4$.
+
+\subsection{One-site minimization}
+Let $\mathcal J$ be the centered orthogonal complement of $\cK$ on the self-adjoint part. For $v\in\cK$ near zero there is a smooth $h(v)\in\mathcal J$ with
+\[
+  P(v)=\id+v+h(v),\qquad h(v)=O(\norm v_2^2),
+  \qquad DG_1(P(v))[\mathcal J]=0 .
+\]
+Indeed the Hessian in \eqref{hess} is positive definite on $\mathcal J$ and its mixed block with $\cK$ vanishes. The implicit function theorem applied to the $\mathcal J$ gradient gives the asserted map with $h(0)=Dh(0)=0$. After shrinking the neighborhood the Hessian on $\mathcal J$ remains positive definite. Thus $P(v)$ minimizes the gap locally subject to the given critical projection and trace.
+
+Put $g(v)=G_1(P(v))$. This smooth function is nonnegative near zero, with value, first derivative and Hessian zero there. It follows that
+\begin{equation}\label{ggrad}
+   \norm{\nabla g(v)}_2=o(\sqrt{g(v)}).
+\end{equation}
+For clarity, the little-oh here and below is a bound by $\epsilon(\norm v_2)\sqrt{g(v)}$ with $\epsilon(t)\to0$, also at zeros. Given $\epsilon>0$, bound the Hessian in norm by $\epsilon$ on a small ball. For all sufficiently small $v$ the segment to $v-\nabla g(v)/\epsilon$ lies inside that ball. Taylor's inequality at the far endpoint gives $0\le g(v)-\norm{\nabla g(v)}_2^2/(2\epsilon)$.
+
+The two terms in the one-site trace gradient divided by $q$ are
+\[
+ U(v)=(\tau P(v)^p)^{q/p-1}P(v)^{p-1},
+ \qquad V(v)=T^\adj[(TP(v))^{q-1}].
+\]
+They are positive definite near zero. Set $\Delta=U-V$. Differentiation along $\cK$ gives the $\cK$ projection of $\Delta$ as $\nabla g/q$, since the derivative of $h$ takes values in $\mathcal J$. The $\mathcal J$ projection is zero. The scalar part is determined by $\tau(P\Delta)=g$. Thus
+\begin{equation}\label{delta}
+   \norm\Delta_\infty=o(\sqrt g),\qquad
+   \tau\Delta=g+O(\norm v_2\norm\Delta_\infty).
+\end{equation}
+Here we used equivalence of norms on the fixed one-site algebra. These estimates require no information about the order of the first nonzero derivative of $g$.
+
+\subsection{Passing from a site to a product}
+In all subsequent limiting estimates the number of sites may vary arbitrarily. Let $X\ge0$, $\tau X=1$, and suppose
+\[
+    \delta=\norm{X-\id}_s\longrightarrow0 .
+\]
+Project $X-\id$ onto the copy of $\cK$ in coordinate $i$ and denote the one-site result by $v_i$. Write $d_i=\norm{v_i}_2$. Orthogonality, Hölder and \eqref{mgf} give
+\[
+  \sum_i d_i^2
+  =\tau\left((X-\id)\sum_i v_i\right)
+  \le C_s\delta \left(\sum_i d_i^2\right)^{1/2}.
+\]
+We have used $\norm{v_i}_\infty\le C d_i$. The same argument, or direct use of \eqref{mgf}, gives
+\begin{equation}\label{low}
+ \norm D_u\le C_u\norm D_2\qquad(D\in\sdir,\ 1\le u<\infty).
+\end{equation}
+For complex $D$ apply the real estimate to the two self-adjoint parts. Define
+\[
+ P_i=P(v_i),\quad g_i=g(v_i),\quad
+ P=\bigotimes_i P_i,\qquad A=\sum_i g_i,\qquad W=X-P .
+\]
+Since each $\tau P_i=1$, $W\perp\sdir$. Also $A\to0$ because $g_i=O(d_i^2)$.
+
+\begin{lemma}\label{lem:prod}
+The matrices $P$, $\T P$ and their inverses tend to $\id$ in each fixed finite $L_u$, $u\ge1$. Moreover,
+\begin{equation}\label{pg}
+ G_n(P)=(1+o(1)) A,\qquad
+ \left\|\bigotimes_i U(v_i)-\bigotimes_i V(v_i)\right\|_u=o(\sqrt A)
+ \quad(1\le u<\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For each fixed real $t$, $\tau P_i^t=1+O_t(d_i^2)$ by centering, and the same holds for $TP_i$. The products of these moments tend to one. This gives $L_2$ convergence, and all other finite exponents follow by interpolation. Both terms in $G_n(P)$ factor over the sites. Subtract the products by telescoping. The coefficient of each $g_i$ tends to one uniformly, since every partial product is $1+o(1)$.
+
+For the second assertion set $U_i=U(v_i)$, $V_i=V(v_i)$ and
+\[
+     D_i=V_i^{-1/2}(U_i-V_i)V_i^{-1/2},\qquad L_i=\log(\id+D_i).
+\]
+By \eqref{delta} and $V_i=\id+O(d_i)$,
+\[
+ \sum_i\norm{L_i}_\infty^2=o(A),\qquad
+ \sum_i\tau L_i
+  = A+O\left(\sum_i d_i\norm{U_i-V_i}_\infty+
+                       \sum_i\norm{U_i-V_i}_\infty^2\right)
+  = o(\sqrt A).
+\]
+For the trace identity use $\tau D_i=\tau[V_i^{-1}(U_i-V_i)]$ and expand the logarithm. The last bound follows by Cauchy--Schwarz.
+
+The operators $L_i$ on separate sites commute. By \eqref{mgf}, their sum $L$ has $\norm L_{2u}=o(\sqrt A)$ and $\norm{e^{|L|}}_{2u}=O_u(1)$ for each fixed $u$. Hence $\norm{e^L-\id}_u=o(\sqrt A)$. Also $\tau V_i=1+O(d_i^2)$ by trace preservation and the centering of $TP_i-\id$. Since $V_i-\id=O(d_i)$, the product $V_*=\bigotimes_i V_i$ has bounded moments of every fixed positive order. Now
+\[
+  \bigotimes_i U_i-\bigotimes_i V_i
+       =V_*^{1/2}(e^L-\id)V_*^{1/2}.
+\]
+Hölder proves the claim. The two factors at any one site need not commute.
+\end{proof}
+
+
+\section{The cost of a large eigenvalue}\label{sec:split}
+
+For $v>1$ define the scalar and tracial remainders
+\begin{align*}
+ d_v(x,y)&=x^v-y^v-vy^{v-1}(x-y),\\
+ D_v(F,J)&=\tau\bigl[F^v-J^v-v J^{v-1}(F-J)\bigr]
+\end{align*}
+for nonnegative arguments, using $\nu$ on the output. For $x+y>0$ let $z_v(x,y)=d_v(x,y)/(x-y)^2$ with its continuous value $a_vy^{v-2}$ at $x=y>0$. Homogeneity and compactness on $x+y=1$ give
+\begin{equation}\label{zcomp}
+   c_v(x+y)^{v-2}\le z_v(x,y)\le C_v(x+y)^{v-2}.
+\end{equation}
+The square of the divided difference of $x^{v-1}$ is bounded by $C_v(x+y)^{2v-4}$ by the same argument.
+
+Choose an orthonormal eigenbasis of $F$ in each matrix block, writing $E_i$ for its rank-one projections and $x_i$ for the eigenvalues. Use $F_j'$ and $y_j$ for the corresponding data of $J$. Spectral expansion gives
+\begin{equation}\label{coupling}
+ D_v(F,J)=\sum_{i,j}d_v(x_i,y_j)\tau(E_i F_j')
+     =\sum_{i,j} z_v(x_i,y_j)\norm{E_i(F-J)F_j'}_2^2 .
+\end{equation}
+A term with $x_i=y_j=0$ is taken as zero. Thus $D_v(F,J)\ge0$, with equality only for $F=J$. The identity uses $E_i(F-J)F_j'=(x_i-y_j)E_i F_j'$ and does not require simultaneous diagonalization.
+
+Here is a useful way to apply \eqref{coupling}. For a matrix $D$ bounded in $L_u$, $u>2$, give the pair $(i,j)$ weight $\norm{E_i D F_j'}_2^2$. The total mass is $\norm D_2^2$. The row and column marginals are uniformly absolutely continuous with respect to the spectral trace weights. For example, if $E$ is a sum of rows, its mass is at most
+\begin{equation}\label{holderrow}
+    \tau(E DD^*)\le (\tau E)^{1-2/u}\norm D_u^2 .
+\end{equation}
+For every nonnegative function $f$ of the row index, Hölder gives
+\[
+  \sum_{i,j} f(i)\norm{E_i D F_j'}_2^2 \le
+  \norm D_u^2\left(\sum_i\tau(E_i) f(i)^{u/(u-2)}\right)^{1-2/u}.
+\]
+The same bound holds on subsets of rows and with the roles of rows and columns reversed. In particular, if on the chosen rows $x_i,y_j$ tend to one in the respective trace measures and a continuous coefficient at $(1,1)$ is bounded by sums of functions of the individual indices with uniformly bounded moments of every finite order, its integral differs from its value at $(1,1)$ times the mass by $o(1)$. Indeed \eqref{holderrow} bounds the mass outside any fixed neighborhood, and the more general bound controls the integral there by Hölder. All these estimates are uniform on bounded subsets of $L_u$.
+
+\subsection{Separating rows}
+Continue with the input $X$, its fitted product $P$ and $\delta\to0$ from Section~\ref{sec:product}. Set
+\[
+   B=D_p(X,P).
+\]
+We have $B\to0$ by $L_p$ convergence and Lemma~\ref{lem:prod}. Take $m=\max\{2,p\}$. In each block choose an orthonormal eigenbasis $e_i$ of $X$, with eigenvalues $x_i$. Fix $L>1$ large enough that $pL^{1-p}<1$. Use the rows
+\begin{equation}\label{cut}
+    x_i>L\max\{1,\ip{e_i}{P^m e_i}^{1/m}\}
+\end{equation}
+to form $Q$, the sum of the corresponding rank-one projections. In a repeated eigenspace the choice of basis may be arbitrary. Define
+\[
+  H=QX,\qquad R=W-H=(\id-Q)W-QP,\qquad J=\tau H^p .
+\]
+Then $H\ge0$, $R=R^*$, $P+R=X-H\ge0$. Denote by $B_0$ the contribution of rows outside $Q$ to \eqref{coupling} for $(X,P)$. Define
+\[
+    l_L=1-pL^{1-p},\qquad u_L=1+(p-1)L^{-p}.
+\]
+
+\begin{lemma}\label{lem:cut}
+For the above decomposition,
+\begin{equation}\label{bcompare}
+ l_L J\le B-B_0\le u_L J,\qquad
+ \tau Q\le J/L^p,\qquad \norm H_s\le(1-1/L)^{-1}\delta .
+\end{equation}
+For each fixed $L$, $R$ has bounded moments of all finite orders. Uniformly for $D$ in bounded subsets of $L_u$, $u>2$,
+\begin{equation}\label{test}
+ |\tau(D^*R)|\le a_p^{-1/2}\sqrt{B_0}\,\norm D_2+o(\sqrt B).
+\end{equation}
+\end{lemma}
+\begin{proof}
+On a selected row, the cost per unit trace is
+\[
+  x_i^p-p x_i\ip{e_i}{P^{p-1}e_i}
+           +(p-1)\ip{e_i}{P^p e_i}.
+\]
+The scalar moment inequality in the state $e_i$ bounds this between $l_L x_i^p$ and $u_L x_i^p$. The other two bounds in \eqref{bcompare} follow from $x_i>L$ on $Q$.
+
+Outside $Q$, the eigenvalues of $X$ have uniformly bounded moments of every fixed order. For $t\ge m$ this follows from
+\[
+ \sum_{i\notin Q}\tau(E_i)x_i^t
+ \le L^t\bigl(1+\tau P^t\bigr)
+\]
+by scalar Jensen in each row. Hence $R=(\id-Q)X-P$ has the stated bounds. Since $\tau Q=O(B)$, Hölder and the moment bounds for $P$ imply
+\begin{equation}\label{smallQP}
+     \norm{QP}_a=o(\sqrt B)\quad (1\le a<2).
+\end{equation}
+Indeed take $a<t<2$ and use $\norm Q_t=O(B^{1/t})$.
+
+For $(\id-Q)W$ use Cauchy--Schwarz in the double spectral decomposition of $X,P$. The square of its pairing with $D$ is at most
+\[
+   B_0\sum_{i\notin Q,\,j}
+      z_p(x_i,y_j)^{-1}\norm{E_i D F_j'}_2^2 .
+\]
+For $p\ge2$ the inverse coefficient is bounded by $C_p y_j^{2-p}$, and for $p<2$ by $C_p(x_i^{2-p}+y_j^{2-p})$. The required powers have all finite moments on the indicated rows by Lemma~\ref{lem:prod} and the row bound above. Also $X,P$ tend to $\id$ in trace measure. By \eqref{holderrow} and the discussion following it, the sum is at most $a_p^{-1}\norm D_2^2+o(1)$. Combine with \eqref{smallQP} for $a=u'$.
+\end{proof}
+
+We will often use
+\begin{equation}\label{Hsmall}
+  \norm H_t=O(B^{1/t})\quad(1\le t\le p).
+\end{equation}
+This follows from $J=O(B)$ and $\tau Q=O(B)$. In particular $\norm H_t=o(\sqrt B)$ for $1<t\le p$ with $t<2$. By \eqref{test} and duality, $\norm W_t=O(\sqrt B)$ for any such $t$. Lemma~\ref{lem:prod} now gives
+\begin{equation}\label{linearsmall}
+     DG_n(P)[W]=o(A+B).
+\end{equation}
+Indeed the trace gradient is $q(\bigotimes_i U_i-\bigotimes_i V_i)$, and $o(\sqrt A)\,O(\sqrt B)=o(A+B)$.
+
+
+\subsection{The output of the remaining rows}
+
+Put $V=\T P$, $Y=\T R$, $C=V+Y$ and $Z=\T H$. In particular $C,Z\ge0$ and $\T X=C+Z$. We first estimate the cost of replacing $V$ by $C$.
+
+\begin{lemma}\label{lem:reg}
+There is an $\epsilon>0$ such that, for fixed $L$,
+\begin{align}
+ \norm Y_{2+\epsilon}&=O(\sqrt B),
+ & \norm Y_2^2&\le(\beta/a_p)B_0+o(B),\label{regular}\\
+ D_q(C,V)&=a_q\norm Y_2^2+o(B),
+ &\norm{C^{q-1}-V^{q-1}}_2&=O(\sqrt B).\label{regular2}
+\end{align}
+The output remainder uses the trace $\nu$.
+\end{lemma}
+\begin{proof}
+Choose $a<2<c$ as in Lemma~\ref{lem:smooth}. Then $\T^\adj$ sends the unit ball of $L_{c'}$ to a bounded set of $L_{a'}$ with $a'>2$. Formula \eqref{test} gives the first assertion with $2+\epsilon=c$.
+
+For the $L_2$ estimate take $\norm D_2\le1$ on the output and write $\T^\adj D=D_0+D_1$ with $D_0\in\sdir$ and $D_1\perp\sdir$. Then $\norm{D_1}_2\le\sqrt\beta$. Both parts are bounded in $L_{a'}$, using \eqref{low} for $D_0$. Since $W\perp\sdir$, the pairing with $D_0$ equals $-\tau(D_0^*H)=o(\sqrt B)$ by \eqref{low} and \eqref{Hsmall}. Apply \eqref{test} to $D_1$ and take the supremum.
+
+Finally $C,V$ have bounded moments of every fixed positive order by contraction, and $V^{-1}$ has such moments by Lemma~\ref{lem:prod}. Both $C$ and $V$ tend to $\id$ in trace measure. For $B>0$ apply \eqref{holderrow} with the eigenbases of $C,V$ and the matrix $Y/\sqrt B$ bounded in $L_{2+\epsilon}$. The coefficient $z_q$ meets the moment condition by \eqref{zcomp}, using the inverse moments of $V$ when $q<2$. Its value at $(1,1)$ is $a_q$. The squared divided difference of $x^{q-1}$ meets the same condition. Spectral expansion now proves \eqref{regular2}. If $B=0$ then $X=P$ and $R=H=0$.
+\end{proof}
+
+\section{Adding the positive tail}\label{sec:tail}
+
+For the rest of the lower bound assume
+\begin{equation}\label{regime}
+     \delta\to0,\qquad \eff\delta^{q-p}=O(1).
+\end{equation}
+Lemma~\ref{lem:cut} and the definition of $\eff$ give
+\begin{equation}\label{Zbound}
+    \nu Z^q\le\eff\,\delta^{q-p}(1-1/L)^{p-q}J=O(B).
+\end{equation}
+We will show that, to within $o(B)$, adding $Z$ costs at most $\nu Z^q$ beyond the first variation. A fixed multiplicative loss here would change the constant in Theorem~\ref{thm:radius}.
+
+By Lemma~\ref{lem:smooth} there is $p<d<q$ with
+\begin{equation}\label{Zd}
+       \norm Z_d\le\norm H_p=O(B^{1/p}).
+\end{equation}
+If $q>2$, then for some $\eta>0$,
+\begin{equation}\label{Z2}
+           \norm Z_{2+\eta}=o(\sqrt B).
+\end{equation}
+For $p\ge2$ this follows from \eqref{Hsmall} at $a<2$ and Lemma~\ref{lem:smooth}. For $p<2<q$ take $d<2$ in \eqref{Zd} and interpolate with \eqref{Zbound}. At $1/2=\theta/d+(1-\theta)/q$ the exponent of $B$ is $\theta/p+(1-\theta)/q>1/2$. The strict inequality persists for a small increase in the norm exponent.
+
+In all cases
+\begin{equation}\label{cross}
+    \nu\bigl[(C^{q-1}-V^{q-1})Z\bigr]=o(B).
+\end{equation}
+When $q>2$ use \eqref{Z2} and \eqref{regular2}. For $q\le2$, $d'>2$. The gradient difference is $O(\sqrt B)$ in $L_2$ and bounded in each fixed high moment. Interpolation gives an $L_{d'}$ bound $O(B^\gamma)$ for any $0<\gamma<1/d'$. Take $\gamma>1-1/p$, possible because $d>p$, and apply \eqref{Zd}.
+
+\begin{lemma}\label{lem:add}
+Under \eqref{regime}, for each fixed $L$,
+\[
+      D_q(C+Z,C)\le \nu Z^q+o(B).
+\]
+\end{lemma}
+\begin{proof}
+For $q=2$ we have equality. For $1<q<2$ the bound holds without the error term for all positive $C,Z$. We include a proof since the matrices need not commute. Write $\alpha=q-1$. For $t\in[0,1]$ and $\lambda>0$, set $D=Z^{1/2}(C+\lambda\id)^{-1}Z^{1/2}$. The resolvent identity gives
+\begin{align*}
+ &\nu\!\left[Z\bigl((C+\lambda\id)^{-1}-(C+tZ+\lambda\id)^{-1}\bigr)\right]\\
+ &\hspace{15mm}=\nu\bigl[D-D(\id+tD)^{-1}\bigr]
+ \le\nu\bigl[Z/\lambda-(Z/\lambda)(\id+tZ/\lambda)^{-1}\bigr].
+\end{align*}
+Indeed $D\le Z/\lambda$ and $x-x/(1+tx)$ is increasing, so apply eigenvalue monotonicity in each block. The last expression is the first one at $C=0$. Integrating with the positive weight $(\sin\pi\alpha/\pi)\lambda^\alpha\,d\lambda$ gives
+\[
+    \nu\!\left[Z\bigl((C+tZ)^\alpha-C^\alpha\bigr)\right]
+    \le t^\alpha\nu Z^{1+\alpha}.
+\]
+This is the scalar integral for fractional powers applied by spectral calculus. Multiply by $q$ and integrate over $0\le t\le1$.
+
+Suppose $q>2$. In an eigenbasis $e_i$ of $C+Z$ write $x_i$ for the eigenvalues. Fix $K>1$ and select the rows with
+\[
+     x_i>K\max\{1,\ip{e_i}{C^q e_i}^{1/q}\}.
+\]
+In such a row the scalar bound $d_q(x,y)\le x^q+(q-1)y^q$ gives a cost per unit trace at most $(1+(q-1)K^{-q})x_i^q$. Jensen gives
+$\ip{e_i}{Z^q e_i}\ge(1-1/K)^q x_i^q$.
+On the remaining rows the $x_i$ have all fixed moments bounded, with constants that may depend on $K,L$. Equations \eqref{zcomp} and \eqref{holderrow} bound their total contribution by $O_{K,L}(\norm Z_{2+\eta}^2)=o(B)$. Therefore
+\[
+   D_q(C+Z,C)\le
+   \frac{1+(q-1)K^{-q}}{(1-1/K)^q}\nu Z^q+o_{K,L}(B).
+\]
+Use \eqref{Zbound} and let $K\to\infty$ after taking the limit superior of the difference divided by $B$.
+\end{proof}
+
+
+\section{The threshold and the form of near failures}\label{sec:proof}
+
+We collect the estimates. Convexity of $t^{q/p}$ at $\tau P^p\ge1$ gives
+\begin{align}
+ G_n(X)&\ge G_n(P)+DG_n(P)[W]+\frac qp B-D_q(C+Z,V).
+ \label{tangent}
+\end{align}
+The output remainder splits exactly as
+\[
+ D_q(C+Z,V)=D_q(C,V)+D_q(C+Z,C)
+          +q\nu\bigl[(C^{q-1}-V^{q-1})Z\bigr].
+\]
+Since $a_q\beta/a_p=(q/p)(\beta/r)$, Lemmas~\ref{lem:prod}, \ref{lem:reg}, \ref{lem:add} and \eqref{linearsmall}, \eqref{cross} yield, under \eqref{regime},
+\begin{equation}\label{master}
+ G_n(X)\ge A+\frac qp\left(B-\frac{\beta}{r}B_0\right)
+                 -\nu Z^q-o(A+B).
+\end{equation}
+The error here is for each fixed $L$. All estimates hold along arbitrary sequences satisfying \eqref{regime}. In particular the errors vanish when $A=B=0$.
+
+\begin{proposition}\label{prop:lower}
+For every $0<c_0<q/p$ there exist $\delta_0>0$ and $c_1>0$, independent of $n$, such that
+\[
+   \delta\le\delta_0,\quad \eff\delta^{q-p}\le c_0
+   \quad\Longrightarrow\quad G_n(X)\ge c_1(A+B).
+\]
+If $\eff\delta^{q-p}\to0$, the more precise bound is
+\begin{equation}\label{normal}
+   G_n(X)\ge A+\frac qp(1-\beta/r) B-o(A+B).
+\end{equation}
+\end{proposition}
+\begin{proof}
+For the first claim, fix $L$ large enough that
+\[
+      (q/p)l_L-c_0(1-1/L)^{p-q}>0.
+\]
+Apply \eqref{bcompare} and \eqref{Zbound} to \eqref{master}. The coefficients of $A$, $B_0$ and $J$ are now all strictly positive before the error. Since $B\le B_0+u_L J$, this proves the claim by contradiction along any putative sequence with $\delta\to0$. For the second claim use $B_0\le B$ and $\nu Z^q=o(B)$.
+\end{proof}
+
+In this range equality holds precisely for the fitted products $X=P$ for which each factor has zero one-site gap. Indeed $B=0$ forces $X=P$ by \eqref{coupling}, and $A=0$ forces every $g_i$ to vanish. Conversely the gap vanishes on any such product by factorization. The coefficient of $B$ in \eqref{normal} is sharp whenever the eigenvalue $\beta$ is realized on the complement of $\sdir$. To see this, take $X=\id+tD$ in a corresponding nonzero self-adjoint eigendirection. Then $P=\id$ and \eqref{hess} on that tensor power gives the stated ratio as $t\to0$.
+
+\subsection{Constructing a failure at the matching scale}
+Assume $\eff\to\infty$. Fix $c_2>q/p$ and let $h=(c_2/\eff)^{1/(q-p)}$. Scale a maximizer $F$ in \eqref{norms} to have $\norm F_s=h$. Write $b_0=\tau F^p\le h^p$. Thus
+\begin{equation}\label{max}
+       \nu[(\T F)^q]=c_2 b_0 .
+\end{equation}
+For a fixed large $L$ take $H=F\id_{(L,\infty)}(F)$. Using $p<d<q$ from \eqref{Zd} and unitality,
+\[
+    \norm{\T(F-H)}_q^q
+       \le L^{q-d}\norm{F-H}_p^d
+       \le L^{q-d} b_0^{d/p}=o(b_0).
+\]
+By the triangle inequality, \eqref{max} holds for $H$ in place of $F$ with an error $o(b_0)$ on the right. Also $\tau H\le L^{1-p}b_0$.
+
+For every $\epsilon>0$, when $L$ is sufficiently large,
+\[
+  \tau[(\id+H)^p]\le 1+p\tau H+(1+\epsilon)b_0.
+\]
+This is the scalar estimate $d_p(1+t,1)\le(1+\epsilon)t^p$ at large $t$. Likewise, for every $t\ge0$,
+\[
+  d_q(1+t,1)\ge(1-\epsilon)t^q-C_\epsilon t^d.
+\]
+Use the asymptotic at infinity and nonnegativity on a bounded interval. Since $\norm{\T H}_d^d\le b_0^{d/p}$, raising the input moment to $q/p$ and subtracting the output gives
+\[
+ G_n(\id+H)
+ \le\left(\frac qp(1+\epsilon)-(1-\epsilon)c_2+o(1)\right)b_0 .
+\]
+Choose $\epsilon$ small and then fix $L$. This is negative for all sufficiently large $n$. The mean-one input $(\id+H)/(1+\tau H)$ has the same sign of the gap and is at distance at most $h+\tau H=h+o(h)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:radius}]
+If all $M_n=1$, then $\eff=1$ for all $n$ and Proposition~\ref{prop:lower} gives a common ball. If some $M_k>1$, Lemma~\ref{lem:layer} shows that $\eff$ grows exponentially. The construction above gives
+$\limsup_n\eff\rad^{q-p}\le c_2$ for every $c_2>q/p$. Proposition~\ref{prop:lower} gives the reverse lower bound with any $c_0<q/p$, since $(c_0/\eff)^{1/(q-p)}\to0$. This proves \eqref{sharp} and the equivalence. Now take logarithms and apply Lemma~\ref{lem:layer} to get \eqref{rate}.
+\end{proof}
+
+\begin{corollary}\label{cor:some}
+If $\rho_1>0$, a common neighborhood exists for some finite $s\ge p$.
+\end{corollary}
+\begin{proof}
+By Lemma~\ref{lem:smooth} all powers contract $L_q$ to $L_d$ for some $d>q$. Interpolate with $1$-to-$1$ contraction to get $L_{b_*}$ to $L_q$ contraction with $b_*<q$. Now $b=qs/(s+q-p)$ increases to $q$ and the traces are normalized. Apply Theorem~\ref{thm:radius}.
+\end{proof}
+
+\subsection{Where the first violations occur}
+The argument also gives a converse to the construction from a maximizer.
+
+\begin{proposition}\label{prop:profile}
+Suppose $X=X_n$ is positive of mean one, $G_n(X)<0$, $\delta\to0$ and $\eff\delta^{q-p}\to q/p$. There are projections $Q_n$ commuting with $X_n$, supported at eigenvalues tending uniformly to infinity, such that, with $H_n=Q_n X_n$,
+\[
+   \frac{A}{B}\to0,\quad
+   \frac{\tau H_n^p}{B}\to1,\quad
+   \frac{\norm{H_n}_s}{\delta}\to1,\quad
+   \frac{\norm{\T H_n}_q^q}
+   {\eff\,\tau H_n^p\,\norm{H_n}_s^{q-p}}\to1 .
+\]
+\end{proposition}
+\begin{proof}
+Here $B>0$, since a fitted product has nonnegative gap. Apply \eqref{master} with $L=L_n$ tending to infinity sufficiently slowly that the error remains $o(A+B)$. This is possible by taking successive integer cutoffs and using the fixed-cutoff bound beyond a sufficiently large index for each. Equations \eqref{bcompare} and \eqref{Zbound} give
+\[
+   B=B_0+(1+o(1))J,\qquad
+   \nu Z^q\le(q/p+o(1))J .
+\]
+The negative gap in \eqref{master} forces $A+B_0=o(B)$ and then $\nu Z^q/J\to q/p$. The inequalities
+\[
+  \frac{\nu Z^q}{J}\le \eff\norm H_s^{q-p}
+       \le \eff\,\delta^{q-p}(1-1/L_n)^{p-q}
+\]
+give the last two limits. The cutoff \eqref{cut} gives the asserted support.
+\end{proof}
+
+
+\section{Qubit erasure}\label{sec:erasure}
+
+The erasure map is
+\[
+  T_\alpha:M_2\to M_2\oplus\mathbb C,\quad
+  T_\alpha F=F\oplus\tau F,\qquad
+  \nu(G\oplus z)=\alpha\tau G+(1-\alpha)z,
+\]
+where $\tau=\tr/2$ and $0<\alpha<1$ is the probability of retaining the input. On $n$ sites the output records the retained set and the normalized partial trace over the erased sites. For $v>1$ put
+\[
+    m_v(t)=\tfrac12\bigl((1+t)^v+(1-t)^v\bigr),\qquad 0\le t\le1.
+\]
+The positive mean-one matrices on one qubit have eigenvalues $1\pm t$. Thus the optimal one-site constant from $L_u$ to $L_v$ is
+\begin{equation}\label{bit}
+   C_\alpha(u,v)=
+   \max_{0\le t\le1}
+    \frac{(1-\alpha+\alpha m_v(t))^{1/v}}{m_u(t)^{1/u}} .
+\end{equation}
+
+\subsection{Global estimates used in the application}
+We give the details to distinguish the one-bit hypothesis from its second-order necessary condition. The proof is the norm-compression induction of Bao et al.\ \cite[Appendix D]{Bao} with the corrections in \cite{YY}. Keeping the one-bit constant throughout gives a formula also when it exceeds one.
+
+\begin{lemma}\label{lem:king}
+For $1<u\le2\le v<\infty$,
+\[
+   \norm{T_\alpha^{\otimes n}}_{u\to v}=C_\alpha(u,v)^n .
+\]
+\end{lemma}
+\begin{proof}
+Tensoring proves the lower bound. For a positive input in first-site block form $F=(F_{ij})_{i,j=1}^2$, let $W_{ij}=T_\alpha^{\otimes(n-1)}F_{ij}$ and let $m_a(F)$ denote the $2$ by $2$ matrix with entries $\norm{F_{ij}}_a$ in the remaining algebra. We use $m_a$ with a matrix argument only in this proof. Both norm compressions $m_u(F)$ and $m_v(W)$ are positive with nonnegative entries by the polar block bound. King's inequalities \cite[Theorem 1]{King} give
+\[
+     \norm{m_u(F)}_u\le\norm F_u,\qquad
+     \norm W_v\le\norm{m_v(W)}_v .
+\]
+The two-by-two scalar norms here use normalized trace. For the weighted direct sum at the output, realize its $L_v$ norm as an ordinary Schatten norm by multiplying each summand by the $v$th root of its trace weight per minimal projection. This preserves positivity of the block matrix. The normalization of the first site contributes the same factor on both sides.
+
+The first-site erasure flag, the second compression inequality and the triangle inequality for $(W_{11}+W_{22})/2$ give
+\[
+   \norm{T_\alpha^{\otimes n}F}_v
+       \le \norm{T_\alpha(m_v(W))}_v.
+\]
+Induction on arbitrary inputs bounds $m_v(W)$ entrywise by $C_\alpha(u,v)^{n-1}m_u(F)$. On positive two-by-two matrices with nonnegative entries the function $D\mapsto\norm{T_\alpha D}_v$ is increasing in this comparison. Increase the diagonal entries first, using positive order. Increasing the common off-diagonal entry next spreads the two eigenvalues at fixed trace, up to the positive target. The erased component depends only on the trace. Now use \eqref{bit} and the input compression inequality. The polar block argument of Section~\ref{sec:main} extends the estimate to arbitrary inputs at each step.
+\end{proof}
+
+Another elementary transfer used in \cite{YY} will be convenient. For a tracial channel $S$ contracting $L_u$ to $L_v$ and $k\ge1$, $S$ contracts $L_{ku}$ to $L_{kv}$. Indeed for $F\ge0$, Jensen's inequality in each eigenvector state of $SF$ composed with $S$ bounds its eigenvalue to the power $k$ by the corresponding diagonal entry of $S(F^k)$. Applying scalar Jensen once more at exponent $v$ gives
+\[
+   \norm{SF}_{kv}^k\le\norm{S(F^k)}_v\le\norm{F}_{ku}^k.
+\]
+
+\subsection{A common ball at the correlation boundary}
+For $q\le2p+2$, Nair and Wang's classical result \cite[Theorem 3]{NW} gives $C_r(p,q)=1$ at $r=(p-1)/(q-1)$, in the notation of \eqref{bit}. In the notation of their two exponents one takes $p$ and $q/(q-1)$. At this retention every centered self-adjoint one-qubit direction belongs to $\cK$.
+
+\begin{theorem}\label{thm:erase}
+Let $1<p<q\le 2p+2$ and $\alpha=r$. Set
+\[
+ s_*=
+ \begin{cases}
+      1+r,&q<2,\\
+      p,&p\le 2\le q,\\
+      2(p-1),&p>2.
+ \end{cases}
+\]
+There are constants $c,\delta_*>0$ depending only on $p,q$ such that for every $n$ and $X\ge0$ of trace one with $\norm{X-\id}_{s_*}\le\delta_*$,
+\begin{equation}\label{erasestab}
+  \norm X_p^q-\norm{T_r^{\otimes n}X}_q^q
+    \ge c\left(\sum_{i=1}^n t_i^{2k}+D_p(X,P)\right).
+\end{equation}
+Here the one-qubit marginals $P_i$ are normalized partial traces of $X$, their eigenvalues are $1\pm t_i$, and $P=\bigotimes_i P_i$. We take $k=2$ if $q<2p+2$ and $k=3$ at equality. Equality in the local contraction holds only at $\id$.
+\end{theorem}
+
+\begin{proof}
+We verify the global $b$-to-$q$ estimate for $s=s_*$. In the crossing range use Lemma~\ref{lem:king} directly. When $p>2$,
+\[
+     b=\frac{2qr}{1+r},\qquad 2<1+1/r\le6 .
+\]
+The upper bound follows from $q\le2p+2\le3p$. Start from $2$-to-$(1+1/r)$ contraction by the classical theorem and Lemma~\ref{lem:king}, and multiply both exponents by $qr/(1+r)\ge1$.
+
+For $q<2$ we have
+\[
+     b=\frac{q(1+r)}{q+r(2-q)} .
+\]
+Start from $(1+r)$-to-$2$ contraction. Duality gives $2$-to-$((1+r)/r)$ contraction of the adjoint. Multiply these exponents by $q'/2$ and dualize back. Each argument works on every tensor power.
+
+Thus $M_n=1$. Since $\mathcal J=0$, the fitted factors are the $P_i$ in the statement. The one-site gap is $g(t)=m_p(t)^{q/p}-1+r-rm_q(t)$. The quadratic term vanishes. The binomial expansion, also used in \cite{YY}, gives
+\begin{align*}
+ [t^4]g(t)&=\frac{q(p-1)(q-p)(2p+2-q)}{24},\\
+ [t^6]g(t)\big|_{q=2p+2}&=\frac{p(p-1)(p+1)^2(p+2)}{90}.
+\end{align*}
+These follow by retaining the terms $\binom v{2j}t^{2j}$ for $j=0,1,2,3$ in $m_v$. Proposition~\ref{prop:lower} now gives \eqref{erasestab}.
+\end{proof}
+
+For example, at $(p,q,\alpha)=(3,6,2/5)$ the sufficient exponent is $s_*=4$ and $b=24/7$. The uniform statement allows eigenvalues as large as a constant times $2^{n/4}$ on a rank-one subspace. It does not assert optimality of $s_*$ outside the crossing range.
+
+
+\subsection{An exact transition in the measuring exponent}\label{sec:transition}
+
+Return to $p=3/2$, $q=6$, $\alpha=99/1000$. Define
+\[
+  b_0=\min\{u\in[3/2,2]:C_\alpha(u,6)=1\},
+  \qquad s_0=\frac{(9/2)b_0}{6-b_0}.
+\]
+The set defining $b_0$ is closed by continuity and contains $2$ by the classical theorem, since $\alpha<1/5$. The test at $t=1$ in the introduction gives $b_0>3/2$.
+
+\begin{corollary}\label{cor:transition}
+For this channel, $\inf_n\rad>0$ exactly when $s\ge s_0$. For $3/2\le s<s_0$,
+\[
+   \lim_{n\to\infty}\frac1n\log\frac1{\rad}
+       =\frac43\log C_\alpha\!\left(\frac{6s}{s+9/2},6\right).
+\]
+The transition and the rate at $s=3/2$ satisfy
+\begin{align*}
+   1.549503631 &<s_0<1.549503633,\\
+   0.0111818988 &<\tfrac43\log C_\alpha(3/2,6)<0.0111818989 .
+\end{align*}
+At $s=3/2$ the full equivalent is
+$\rad\sim 4^{2/9}C_\alpha(3/2,6)^{-4n/3}$.
+\end{corollary}
+\begin{proof}
+Equation \eqref{hess} gives a positive one-site radius because $\kappa^2=\alpha<1/10$. Lemma~\ref{lem:king} gives the norm for $b\le2$, and contraction at $b_0$ gives contraction for all $b\ge b_0$ by monotonicity. The assertions now follow from Theorem~\ref{thm:radius} and the bounds below.
+\end{proof}
+
+Here are details of the numerical bounds. All the sign tests use rational arithmetic. Put $x=t^2$,
+\[
+  Y(x)=1+1.485x+1.485x^2+0.099x^3,\quad
+  M_u(x)=\sum_{j=0}^{48}\binom{u}{2j}x^j .
+\]
+For $1<u<2$ all coefficients of $m_u(\sqrt x)$ are positive and decrease after the constant term. Thus $M_u$ is a lower bound on $[0,1]$, including the endpoint by continuity. For $x<1$ an upper bound is
+$U_u(x)=M_u(x)+\binom{u}{96}x^{49}/(1-x)$.
+
+Take $u_-=1.536823904$ and $u_+=1.536823905$. At $x=0.523207836$,
+\[
+       6\log U_{u_-}(x)-u_-\log Y(x)<-10^{-11}.
+\]
+Thus $u_-<b_0$. For $u=u_+$ consider $6\log M_u-u\log Y$. Its derivative has the sign of $6M_u'Y-uM_uY'$. In increasing degree the constant coefficient is positive, the linear coefficient negative and all higher coefficients positive. The polynomial is negative at $1/4$, negative at $a=0.523207842317681$ and positive at $c=0.523207842317682$. By Descartes' rule of signs its second positive root lies in $(a,c)$. The log difference is zero at zero, and at its interior local minimum is at least
+\[
+          6\log M_u(a)-u\log Y(c)>10^{-12}.
+\]
+This gives the bound at $u_+$, with strict slack away from zero. The strictly positive derivative at zero and compactness away from zero preserve the bound for some slightly smaller $u$. Hence $u_-<b_0<u_+$.
+
+For the rate, set $t=2\sqrt z/(1+z)$, $0\le z\le1$. Then $m_{3/2}(t)=(1+3z)/(1+z)^{3/2}$. The sixth power of the ratio in \eqref{bit} becomes $P(z)/(1000(1+3z)^4)$, where the coefficients of $P$ in ascending powers are
+\[
+  (1000,\ 11940,\ 62520,\ 109496,\ 62520,\ 11940,\ 1000).
+\]
+The polynomial $(1+3z)P'-12P$ has three sign changes. Its signs at $0,1/10,1/2$ are $-,+,-$, and it vanishes at $1$. The interior maximum of the ratio occurs between $0.27637353062815$ and $0.27637353062816$, where the derivative signs are $+$ and $-$. Bounding the numerator and denominator separately there beats both endpoint values. Taking $2/9$ times the logarithm gives the displayed rate.
+
+For reproducibility, in the log tests round each argument outwards to multiples of $10^{-22}$. At each resulting $y\ge1$ put $z=(y-1)/(y+1)$ and use
+\[
+  0\le\log y-2\sum_{j=0}^{47}\frac{z^{2j+1}}{2j+1}
+     \le\frac{2z^{97}}{97(1-z^2)} .
+\]
+The accompanying file \texttt{checks/exact.py} performs these tests.
+
+\subsection{A finite witness without optimizing a norm}
+
+One can see the shrinking radius directly at $s=p=3/2$. For every integer $k\ge1$, take $n=1000k$, $h=2^{-15k}$ and
+\[
+     f=\operatorname{diag}(9/5,1/5),\quad
+     F=(f/\norm f_{3/2})^{\otimes n},\quad
+     X=\frac{\id+hF}{1+h\tau F}.
+\]
+Then $\norm{X-\id}_{3/2}\le 2h$ but $G_n(X)<0$. In fact
+\[
+     \norm{T_\alpha^{\otimes n}F}_6^6=R^n,\qquad
+     R=\frac{5048063}{4802000},\qquad
+     R^{1000}2^{-135/2}>16 .
+\]
+For instance, $5048063^{125}>512\cdot4802000^{125}$, so $R^{1000}>2^{72}$. By the scalar inequality $(1+t)^{3/2}\le 1+3t/2+t^{3/2}$, the input moment is at most $1+d$ with $d=3h\tau F/2+h^{3/2}\le5h/2$. Hence
+\[
+    \norm{\id+hF}_{3/2}^6
+    \le 1+4d+11d^2
+    < 1+6h\tau F+5h^{3/2}.
+\]
+The output sixth moment is at least $1+6h\tau F+h^6 R^n$, where $h^6R^n>16^k h^{3/2}$. Normalizing preserves the strict inequality. Thus the failure can already be witnessed on diagonal inputs, whereas the common neighborhood above the transition covers arbitrary positive inputs.
+
+
+\par\medskip\noindent\textbf{Scope of the formal proof.}
+The Lean file \texttt{Radius/Witness.lean} proves this family of strict failures and its consequence for every positive $L_{3/2}$ radius on the classical product space. It uses the one-bit values $9,1$ and absorbs the normalization into their coefficient. The input moment is computed using $M(t)=t\sqrt t$. The comparison is between the fourth power of this moment and the sixth output moment. The extension to qubit erasure by restriction to diagonal matrices, the general radius theorem and the transition bounds are separate arguments in the text.
+
+\subsection{The remaining projection inequality}
+
+For the open global case $(p,q,\alpha)=(3,6,2/5)$ one may restrict the search to projections, provided one allows the number of sites to change. Write $E_S$ for normalized partial trace onto the qubits in $S$, and $\tau_S$ for their tracial state. A sufficient and necessary condition is the existence of constants $c_n\ge1$ with $\log c_n=o(n)$ such that every projection $D$ on $n$ qubits satisfies
+\[
+ \sum_{S\subseteq\{1,\ldots,n\}}
+   (2/5)^{|S|}(3/5)^{n-|S|}
+   \tau_S[(E_S D)^6]\le c_n(\tau D)^2 .
+\]
+Necessity holds with $c_n=1$. For sufficiency, the left side is the sixth output moment. In the proof of Lemma~\ref{lem:layer} the only estimate used on the level projections was a bound on the ratio of their output norm to their input norm. Here that bound is $c_n^{1/6}$ at input exponent three. Hence $M_n$ at $s=p$ grows at most subexponentially. If $M_k>1$ for some $k$, then $M_{jk}\ge M_k^j$ for every $j$, a contradiction.
+
+This reduction also shows where the common $L_4$ ball leaves room for failure. The global estimate at $b=24/7$ used to obtain that ball bounds the sum by $(\tau D)^{7/4}$. A projection of trace $2^{-n}$ would lose a factor $2^{n/4}$ in that comparison. Removing the exponential loss for projections of exponentially small trace is enough to settle the global case. Indeed the same estimate suffices at any sequence of traces with $-\log\tau D=o(n)$.
+
+\section*{Acknowledgment}
+Zirun Nie set the research direction and asked for a careful comparison with the original problems and earlier results. Astra, the OpenAI Codex assistant, selected the radius problem after studying Yi Yu's local erasure argument, developed the proofs and examples, reviewed the literature, wrote the manuscript and verification files, and ran the checks. The distinction between the size of a perturbation and its contribution to the input moment led to the mixed ratio in \eqref{norms}.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{AGKN}
+V. Anantharam, A. Gohari, S. Kamath and C. Nair,
+\emph{On maximal correlation, hypercontractivity, and the data processing inequality studied by Erkip and Cover},
+\href{https://arxiv.org/abs/1304.6133}{arXiv:1304.6133} (2013).
+
+\bibitem{Bao}
+Z. Bao, Y. Dong, F. Ou and P. Yao,
+\emph{Hypercontractivity for quantum erasure channels via variable multipartite log-Sobolev inequality},
+IEEE Trans. Inform. Theory \textbf{71} (2025), 5400--5417.
+Numbering follows \href{https://arxiv.org/abs/2311.14321v2}{arXiv:2311.14321v2}.
+
+\bibitem{DB}
+P. Delgosha and S. Beigi, \emph{Impossibility of local state transformation via hypercontractivity},
+\href{https://arxiv.org/abs/1307.2747}{arXiv:1307.2747} (2013).
+
+\bibitem{DG}
+Y. Dong, L. Gao, F. Ou, P. Yao and H. Zhou,
+\emph{Dimension-free approximate tensorization of quantum hypercontractivity for qudit depolarizing semigroups},
+\href{https://arxiv.org/abs/2606.17729}{arXiv:2606.17729} (2026).
+
+\bibitem{King}
+C. King, \emph{Inequality for $p$-norms of positive matrices},
+\href{https://arxiv.org/abs/quant-ph/0302069}{arXiv:quant-ph/0302069} (2003).
+
+\bibitem{KingQ}
+C. King, \emph{Hypercontractivity for semigroups of unital qubit channels},
+\href{https://arxiv.org/abs/1210.8412}{arXiv:1210.8412} (2012).
+
+\bibitem{NW}
+C. Nair and Y. N. Wang,
+\href{https://chandra.ie.cuhk.edu.hk/pub/papers/HC/BEC.pdf}{\emph{Evaluating hypercontractivity parameters using information measures}},
+Proc. IEEE Int. Symp. Inform. Theory (2016), 570--574.
+
+\bibitem{Three}
+Z. Nie,
+\href{https://github.com/GhoulRabbit/three-qubit-erasure/tree/v1.0}{\emph{Sharp hypercontractivity for erasure on three qubits}},
+preprint, version 1.0, 16 December 2026.
+
+\bibitem{YuBL}
+L. Yu, \emph{Strong Brascamp--Lieb inequalities},
+\href{https://arxiv.org/abs/2102.06935}{arXiv:2102.06935} (2021).
+
+\bibitem{YAC}
+L. Yu, V. Anantharam and J. Chen,
+\emph{Graphs of joint types, noninteractive simulation, and stronger hypercontractivity},
+\href{https://arxiv.org/abs/2102.00668}{arXiv:2102.00668} (2021).
+
+\bibitem{YY}
+Y. Yu,
+\href{https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/erasure_hypercontractivity/PUBLIC_NOTE.md}{\emph{Hypercontractivity for qubit erasure channels}},
+technical note, 2026. See the corrected crossing theorem, all-size bounds and local validity sections.
+\end{thebibliography}
+\end{document}

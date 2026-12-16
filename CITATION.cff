@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the version used."
+type: generic
+title: "The local radius of hypercontractivity under tensor powers"
+authors:
+  - family-names: Nie
+    given-names: Zirun
+version: "1.0"
+date-released: "2026-12-16"
+url: "https://ghoulrabbit.github.io/local-hypercontractivity/"
+repository-code: "https://github.com/GhoulRabbit/local-hypercontractivity"
+keywords:
+  - hypercontractivity
+  - tensor powers
+  - quantum erasure
+  - tracial channels
+  - maximal correlation

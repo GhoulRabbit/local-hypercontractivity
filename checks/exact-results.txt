@@ -1,0 +1,9 @@
+0.52320784231768 < last derivative root at b+ < 0.52320784231769
+At b- the true log difference is below -10^-11.
+At b+ the truncated log difference at its interior minimum exceeds 10^-12.
+1.536823904 < b0 < 1.536823905
+1.549503631 < s0 < 1.549503633
+0.2763735306281 < maximizing u < 0.2763735306282
+0.0111818988 < decay exponent at s=p < 0.0111818989
+Explicit example: R^1000 * 2^(-135/2) > 16, with R=5048063/4802000.
+One-bit Taylor identities: quadratic, quartic and endpoint sextic by polynomial interpolation.
