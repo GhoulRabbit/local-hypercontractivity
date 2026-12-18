@@ -1,15 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -32,15 +28,21 @@
 \numberwithin{equation}{section}
 \allowdisplaybreaks[1]
 \hypersetup{pdftitle={The local radius of hypercontractivity under tensor powers},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The local radius of hypercontractivity\\ under tensor powers\par}
-\vspace{5pt}{\large Zirun Nie\par}Qiuzhen College, Tsinghua University\par
-{\small 16 December 2026 \quad Version 1.0}\par
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 16 December 2026
 \end{center}
-
-\begin{center}\textbf{Abstract}\end{center}
-\noindent Let $T$ be a unital trace-preserving completely positive map between finite-dimensional tracial algebras. Suppose that $T$ contracts $L_p$ to $L_q$ near the identity, where $1<p<q<\infty$. How large a neighborhood works for the $n$th tensor power? For positive inputs of mean one, measure the radius in $L_s$, $p\le s<\infty$. We prove that a common positive radius exists exactly when every tensor power contracts $L_b$ to $L_q$ globally, where $b=qs/(s+q-p)$. Otherwise the radii decay exponentially. We determine the rate from the regularized $b$-to-$q$ norm and obtain an asymptotic equivalent in terms of a mixed norm ratio. The proof separates the large eigenvalues responsible for failure from directions on which the second variation vanishes. For qubit erasure at retention $2/5$, this gives a single $L_4$ neighborhood for the $3$-to-$6$ inequality on arbitrarily many qubits.
+\noindent\textbf{Abstract.}
+Let $T$ be a unital trace-preserving completely positive map between finite-dimensional tracial algebras. Suppose that $T$ contracts $L_p$ to $L_q$ near the identity, where $1<p<q<\infty$. How large a neighborhood works for the $n$th tensor power? For positive inputs of mean one, measure the radius in $L_s$, $p\le s<\infty$. We prove that a common positive radius exists exactly when every tensor power contracts $L_b$ to $L_q$ globally, where $b=qs/(s+q-p)$. Otherwise the radii decay exponentially. We determine the rate from the regularized $b$-to-$q$ norm and obtain an asymptotic equivalent in terms of a mixed norm ratio. The proof separates the large eigenvalues responsible for failure from directions on which the second variation vanishes. For qubit erasure at retention $2/5$, this gives a single $L_4$ neighborhood for the $3$-to-$6$ inequality on arbitrarily many qubits.
 
 \section{The radius and the global norm}\label{sec:main}
 
