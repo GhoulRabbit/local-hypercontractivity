@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 16 December 2026 · Version
 
 [Read the paper](https://ghoulrabbit.github.io/local-hypercontractivity/paper.pdf) · [PDF in this repository](paper.pdf) · [Source](paper.tex) · [Permanent version](https://github.com/GhoulRabbit/local-hypercontractivity/tree/v1.0) · [Citation](CITATION.cff)
 
-## When does a hypercontractive neighborhood have a dimension-free radius?
+## Dimension-free hypercontractive neighborhoods
+
+When does a hypercontractive neighborhood have a dimension-free radius?
 
 For a unital trace-preserving completely positive map between finite-dimensional algebras with faithful tracial states, suppose that the one-site map contracts Lᵖ to Lᑫ near the identity. Take positive inputs of mean one. How fast can the radius of contraction shrink on n independent copies, allowing general inputs across the copies? Yi Yu's [local qubit erasure argument](https://github.com/yy5652-hash/open-research-notes-2026/blob/25e6a067f1ce82066b5d09dcb91c142690645d0f/erasure_hypercontractivity/PUBLIC_NOTE.md) allows a neighborhood depending on n.
 
@@ -44,4 +46,4 @@ Proposition 6.1 gives a local stability estimate even in the critical case. Prop
 Zirun Nie. The local radius of hypercontractivity under tensor powers. Preprint, version 1.0, 16 December 2026. https://github.com/GhoulRabbit/local-hypercontractivity/tree/v1.0
 ```
 
-Zirun Nie set the research direction. Astra, the OpenAI Codex assistant, identified the problem, developed the arguments, checked related work, wrote the manuscript and verification files, and ran the checks. This is a preprint.
+I set the research direction. Astra, an AI assistant from OpenAI, identified the problem, developed the arguments, checked related work, wrote the manuscript and verification files, and ran the checks. This is a preprint.
