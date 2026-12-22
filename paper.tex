@@ -44,7 +44,7 @@
 \noindent\textbf{Abstract.}
 Let $T$ be a unital trace-preserving completely positive map between finite-dimensional tracial algebras. Suppose that $T$ contracts $L_p$ to $L_q$ near the identity, where $1<p<q<\infty$. How large a neighborhood works for the $n$th tensor power? For positive inputs of mean one, measure the radius in $L_s$, $p\le s<\infty$. We prove that a common positive radius exists exactly when every tensor power contracts $L_b$ to $L_q$ globally, where $b=qs/(s+q-p)$. Otherwise the radii decay exponentially. We determine the rate from the regularized $b$-to-$q$ norm and obtain an asymptotic equivalent in terms of a mixed norm ratio. The proof separates the large eigenvalues responsible for failure from directions on which the second variation vanishes. For qubit erasure at retention $2/5$, this gives a single $L_4$ neighborhood for the $3$-to-$6$ inequality on arbitrarily many qubits.
 
-\section{The radius and the global norm}\label{sec:main}
+\section{Local contraction radius and global norm}\label{sec:main}
 
 Consider a fair bit which is revealed with probability $99/1000$ and otherwise erased. The output of a function on the bit is its conditional expectation given the observation. Take $p=3/2$ and $q=6$. At the constant function $1$ the quadratic test for $p$-to-$q$ contraction has slack, since $99/1000<(p-1)/(q-1)$. Yet the function $(2,0)$ has input norm to the sixth power equal to $4$ and output sixth moment equal to $4.069$.
 
@@ -103,7 +103,7 @@ If $\rho_1=0$, tensoring with identities gives $\rad=0$ for all $n$. At the othe
 Apply the completely positive map to the blocks. The off-diagonal block factors through a contraction between the square roots of the diagonal blocks, by the Schur complement and a limit. Hölder bounds its $q$-norm by the geometric mean of their $q$-norms. The input norms of $|F|$ and $|F^*|$ coincide.
 
 
-\subsection{What can go wrong near the identity?}
+\subsection{Obstructions to local hypercontractivity near the identity}
 
 For a projection $E$ of trace $\theta$, take $\id+tE$ with $t=h\theta^{-1/s}$. Before normalization its distance from $\id$ is $h$. For small $\theta$ the large eigenvalue costs about $t^p\theta$ in the input moment. The output has a term of size $t^q\norm{\T E}_q^q$. Dividing the latter by the former gives
 \[
@@ -563,7 +563,7 @@ If $\rho_1>0$, a common neighborhood exists for some finite $s\ge p$.
 By Lemma~\ref{lem:smooth} all powers contract $L_q$ to $L_d$ for some $d>q$. Interpolate with $1$-to-$1$ contraction to get $L_{b_*}$ to $L_q$ contraction with $b_*<q$. Now $b=qs/(s+q-p)$ increases to $q$ and the traces are normalized. Apply Theorem~\ref{thm:radius}.
 \end{proof}
 
-\subsection{Where the first violations occur}
+\subsection{Location of the first violations}
 The argument also gives a converse to the construction from a maximizer.
 
 \begin{proposition}\label{prop:profile}
@@ -782,9 +782,8 @@ Necessity holds with $c_n=1$. For sufficiency, the left side is the sixth output
 This reduction also shows where the common $L_4$ ball leaves room for failure. The global estimate at $b=24/7$ used to obtain that ball bounds the sum by $(\tau D)^{7/4}$. A projection of trace $2^{-n}$ would lose a factor $2^{n/4}$ in that comparison. Removing the exponential loss for projections of exponentially small trace is enough to settle the global case. Indeed the same estimate suffices at any sequence of traces with $-\log\tau D=o(n)$.
 
 \section*{Acknowledgment}
-Zirun Nie set the research direction and asked for a careful comparison with the original problems and earlier results. Astra, the OpenAI Codex assistant, selected the radius problem after studying Yi Yu's local erasure argument, developed the proofs and examples, reviewed the literature, wrote the manuscript and verification files, and ran the checks. The distinction between the size of a perturbation and its contribution to the input moment led to the mixed ratio in \eqref{norms}.
+I set the research direction and asked for a careful comparison with the original problems and earlier results. Astra, an AI assistant from OpenAI, selected the radius problem after studying Yi Yu's local erasure argument, developed the proofs and examples, reviewed the literature, wrote the manuscript and verification files, and ran the checks. The distinction between the size of a perturbation and its contribution to the input moment led to the mixed ratio in \eqref{norms}. \clearpage
 
-\clearpage
 \begin{thebibliography}{99}
 \bibitem{AGKN}
 V. Anantharam, A. Gohari, S. Kamath and C. Nair,
